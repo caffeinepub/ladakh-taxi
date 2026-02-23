@@ -1,0 +1,146 @@
+{
+  "kind": "build_request",
+  "title": "Create Ladakh taxi booking app similar to Ola",
+  "projectName": "Ladakh Taxi",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Create a ride booking interface where users can enter pickup location, drop-off location, and select vehicle type (sedan, SUV, taxi)",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Make a app ladakh taxi",
+          "Example like ola booking"
+        ]
+      },
+      "acceptanceCriteria": [
+        "User can input pickup location text field",
+        "User can input drop-off location text field",
+        "User can select from at least 3 vehicle types",
+        "Booking form displays estimated fare before confirmation"
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Implement backend data model to store ride bookings with fields: bookingId, userId, pickupLocation, dropoffLocation, vehicleType, fare, status (pending, confirmed, completed, cancelled), and timestamp",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Make a app ladakh taxi",
+          "Example like ola booking"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Backend stores ride bookings persistently",
+        "Each booking has a unique ID",
+        "Bookings can be queried by user",
+        "Booking status can be updated"
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Create user authentication system using Internet Identity so users can log in and view their booking history",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Make a app ladakh taxi",
+          "Example like ola booking"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Users can authenticate via Internet Identity",
+        "Authenticated users can create bookings",
+        "Users can view their own booking history",
+        "Unauthenticated users cannot create bookings"
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Display active and past bookings list showing booking details (pickup, dropoff, vehicle type, fare, status, date/time) with ability to cancel pending bookings",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Make a app ladakh taxi",
+          "Example like ola booking"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Active bookings section shows pending and confirmed rides",
+        "Past bookings section shows completed and cancelled rides",
+        "Each booking displays all relevant details clearly",
+        "Users can cancel bookings that are in pending status"
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "text": "Implement fare calculation logic based on vehicle type with preset base fares (sedan: ₹15/km, SUV: ₹20/km, taxi: ₹12/km) and display estimated fare to users before booking confirmation",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Make a app ladakh taxi",
+          "Example like ola booking"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Fare is calculated based on vehicle type and estimated distance",
+        "Fare calculation returns consistent results",
+        "Different vehicle types have different per-km rates",
+        "Base fare and distance calculation are exposed via backend API"
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "text": "Design a clean, modern taxi booking interface with a cohesive color scheme featuring warm earth tones (terracotta, sand, mountain blues) inspired by Ladakh's landscape, with clear typography and card-based layouts for bookings",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Interface uses a consistent color palette throughout",
+        "Typography is clear and readable",
+        "Booking cards have consistent styling",
+        "Overall design feels cohesive and professional"
+      ]
+    }
+  ],
+  "constraints": [
+    "Use Internet Identity for authentication, no third-party auth providers",
+    "All ride data must be stored in the Motoko backend",
+    "Frontend must use React with TypeScript and Tailwind CSS"
+  ],
+  "nonGoals": [
+    "Real-time driver tracking with GPS",
+    "Live map integration",
+    "Payment gateway integration beyond displaying fare",
+    "SMS notifications",
+    "Driver-side application",
+    "Real-time ride matching algorithm"
+  ],
+  "imageRequirements": {
+    "required": [
+      "Hero banner showing Ladakh mountain landscape with taxis (hero-banner.dim_1200x400.png)",
+      "Sedan vehicle icon illustration (sedan-icon.dim_128x128.png)",
+      "SUV vehicle icon illustration (suv-icon.dim_128x128.png)",
+      "Taxi vehicle icon illustration (taxi-icon.dim_128x128.png)"
+    ],
+    "edits": []
+  }
+}

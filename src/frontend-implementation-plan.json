@@ -1,0 +1,160 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Ladakh Taxi Booking App - Frontend Implementation",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "summary": "Create ride booking interface with pickup/dropoff locations and vehicle type selection",
+      "acceptanceCriteria": [
+        "User can input pickup location text field",
+        "User can input drop-off location text field",
+        "User can select from at least 3 vehicle types",
+        "Booking form displays estimated fare before confirmation"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/BookingForm.tsx",
+          "operation": "create",
+          "description": "Create booking form component with pickup location input, dropoff location input, distance input field, vehicle type selector (sedan, SUV, taxi), and estimated fare display. Use the authorization component to ensure only authenticated users can access the booking form. Vehicle icons reference the generated images at frontend/public/assets/generated/sedan-icon.dim_128x128.png, frontend/public/assets/generated/suv-icon.dim_128x128.png, and frontend/public/assets/generated/taxi-icon.dim_128x128.png. Call backend calculateFare() method with vehicle type and distance to show estimated fare before submission. On successful booking creation via backend createBooking(), navigate to bookings list page. Verify the authorization component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/hooks/useCreateBooking.ts",
+          "operation": "create",
+          "description": "Create React Query mutation hook for creating bookings. Call backend createBooking() method with pickup location, dropoff location, vehicle type, and distance. Invalidate 'callerBookings' query on success to refresh booking list."
+        },
+        {
+          "path": "frontend/src/hooks/useCalculateFare.ts",
+          "operation": "create",
+          "description": "Create React Query query hook for calculating fare estimates. Call backend calculateFare() method with vehicle type and distance parameters. Enable query only when both vehicle type and valid distance are provided."
+        },
+        {
+          "path": "frontend/src/pages/BookingFormPage.tsx",
+          "operation": "create",
+          "description": "Create booking form page component that renders BookingForm component. Wrap with AuthGuard. Display hero banner image at frontend/public/assets/generated/hero-banner.dim_1200x400.png at the top of the page. Include navigation link to bookings list page."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add route for booking form page at /book path. Wrap route with AuthGuard component to ensure only authenticated users can access. Wire route into React Router configuration."
+        }
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "summary": "Implement Internet Identity authentication with user profile setup for booking access",
+      "acceptanceCriteria": [
+        "Users can authenticate via Internet Identity",
+        "Authenticated users can create bookings",
+        "Users can view their own booking history",
+        "Unauthenticated users cannot create bookings"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/LoginButton.tsx",
+          "operation": "create",
+          "description": "Create login/logout button component using the authorization component's Internet Identity integration. Follow the component's prescribed login button implementation pattern with login(), clear(), loginStatus, and identity from useInternetIdentity hook. Clear React Query cache on logout. Verify the authorization component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/ProfileSetupModal.tsx",
+          "operation": "create",
+          "description": "Create modal component for first-time user profile setup (name input). Use the authorization component's profile setup pattern with getCallerUserProfile() and saveCallerUserProfile(). Show modal only when user is authenticated, profile query is complete, and no profile exists. Implement proper loading state handling to prevent flash as prescribed by the authorization component. Verify the authorization component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/hooks/useGetCallerUserProfile.ts",
+          "operation": "create",
+          "description": "Create React Query query hook for fetching current user profile. Call backend getCallerUserProfile() method. Follow the authorization component's pattern for preventing profile setup modal flash by properly handling actor dependency and loading states. Return custom isLoading and isFetched states."
+        },
+        {
+          "path": "frontend/src/hooks/useSaveCallerUserProfile.ts",
+          "operation": "create",
+          "description": "Create React Query mutation hook for saving current user profile. Call backend saveCallerUserProfile() method with UserProfile parameter. Invalidate 'currentUserProfile' query on success."
+        },
+        {
+          "path": "frontend/src/components/AuthGuard.tsx",
+          "operation": "create",
+          "description": "Create authentication guard component that wraps authenticated routes. Use the authorization component's useInternetIdentity hook to check authentication state. Show login prompt for unauthenticated users. Render children only when authenticated and profile is set up. Verify the authorization component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Integrate LoginButton into the application header or navigation. Render ProfileSetupModal at the app root level to handle first-time user profile creation. Ensure modal appears after successful authentication when no profile exists."
+        }
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "summary": "Display active and past bookings with cancellation capability for pending bookings",
+      "acceptanceCriteria": [
+        "Active bookings section shows pending and confirmed rides",
+        "Past bookings section shows completed and cancelled rides",
+        "Each booking displays all relevant details clearly",
+        "Users can cancel bookings that are in pending status"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/BookingsList.tsx",
+          "operation": "create",
+          "description": "Create bookings list component displaying active bookings (pending, confirmed) and past bookings (completed, cancelled) in separate sections. Each booking card shows pickup location, dropoff location, vehicle type, fare in rupees, status, and timestamp. Include cancel button for pending bookings only. Use the authorization component to ensure only authenticated users can view bookings. Verify the authorization component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/BookingCard.tsx",
+          "operation": "create",
+          "description": "Create reusable booking card component displaying booking details (pickup, dropoff, vehicle type, fare, status badge, formatted date/time). Accept optional onCancel callback prop for pending bookings. Style status badge with color coding (pending: yellow, confirmed: blue, completed: green, cancelled: gray). Use card-based layout following the design requirements."
+        },
+        {
+          "path": "frontend/src/hooks/useGetCallerBookings.ts",
+          "operation": "create",
+          "description": "Create React Query query hook for fetching current user's bookings. Call backend getCallerBookings() method. Sort bookings by timestamp descending. Separate active (pending, confirmed) from past (completed, cancelled) bookings."
+        },
+        {
+          "path": "frontend/src/hooks/useUpdateBookingStatus.ts",
+          "operation": "create",
+          "description": "Create React Query mutation hook for updating booking status. Call backend updateBookingStatus() method with booking ID and new status. Invalidate 'callerBookings' query on success to refresh the bookings list."
+        },
+        {
+          "path": "frontend/src/pages/BookingsPage.tsx",
+          "operation": "create",
+          "description": "Create bookings page component that renders BookingsList component. Wrap with AuthGuard to ensure only authenticated users can access. Display loading state while fetching bookings. Handle empty state when user has no bookings."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add route for bookings list page at /bookings path. Wrap route with AuthGuard component. Set /bookings as default authenticated landing page after login. Wire route into React Router configuration."
+        }
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "summary": "Design clean taxi booking interface with Ladakh-inspired color scheme and typography",
+      "acceptanceCriteria": [
+        "Interface uses a consistent color palette throughout",
+        "Typography is clear and readable",
+        "Booking cards have consistent styling",
+        "Overall design feels cohesive and professional"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Update global styles with Ladakh-inspired color scheme using warm earth tones (terracotta as primary, sand as secondary, mountain blues as accent). Define CSS custom properties for the color palette. Ensure clear, readable typography with appropriate font sizes and line heights. Maintain existing Tailwind directives."
+        },
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Extend Tailwind theme with custom color palette: terracotta (#D2691E range), sand (#F4A460 range), and mountain blue (#4682B4 range) for primary, secondary, and accent colors. Configure typography plugin if needed for improved readability. Ensure colors are available as Tailwind utility classes throughout the app."
+        },
+        {
+          "path": "frontend/src/components/Layout.tsx",
+          "operation": "create",
+          "description": "Create main layout component with consistent header, navigation, and content area. Display hero banner image at frontend/public/assets/generated/hero-banner.dim_1200x400.png in the header section. Include LoginButton in the header. Apply consistent spacing and background colors using the Ladakh color scheme. Use as wrapper for all pages to ensure cohesive design."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wrap all application routes with Layout component to ensure consistent design throughout. Add route for unauthenticated users showing hero banner and login prompt at root path."
+        }
+      ]
+    }
+  ]
+}

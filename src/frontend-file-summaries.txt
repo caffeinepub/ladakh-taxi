@@ -1,0 +1,22 @@
+{
+  "frontend/src/index.css": "Global styles with Ladakh-inspired OKLCH color system featuring warm earth tones (terracotta, sand, mountain blue) for both light and dark modes.",
+  "frontend/tailwind.config.js": "Tailwind configuration extended with custom Ladakh color palette (terracotta, sand, mountain blue), custom fonts, and enhanced shadows for a cohesive design system.",
+  "frontend/src/App.tsx": "Main application component with TanStack Router setup, theme provider, and routes for home, booking form, and bookings list pages.",
+  "frontend/src/components/Layout.tsx": "Main layout component with sticky header, navigation menu, login button, and footer with caffeine.ai attribution.",
+  "frontend/src/components/LoginButton.tsx": "Login/logout button component using Internet Identity with loading states and query cache clearing on logout.",
+  "frontend/src/components/ProfileSetupModal.tsx": "Modal dialog for first-time user profile setup that prompts authenticated users without profiles to enter their name.",
+  "frontend/src/components/AuthGuard.tsx": "Authentication guard component that protects routes by requiring login and profile setup before rendering children.",
+  "frontend/src/components/BookingForm.tsx": "Comprehensive booking form with pickup/dropoff inputs, distance field, vehicle type selection with icons, and real-time fare calculation.",
+  "frontend/src/components/BookingCard.tsx": "Reusable booking card component displaying booking details with status badges, formatted dates, and optional cancel button for pending bookings.",
+  "frontend/src/components/BookingsList.tsx": "Bookings list component with tabs for active and past bookings, displaying booking cards with cancel functionality.",
+  "frontend/src/pages/HomePage.tsx": "Landing page with hero banner, feature cards, and call-to-action sections for authenticated and unauthenticated users.",
+  "frontend/src/pages/BookingFormPage.tsx": "Booking form page wrapped with AuthGuard, displaying the booking form with a centered header.",
+  "frontend/src/pages/BookingsPage.tsx": "Bookings page wrapped with AuthGuard, displaying the user's bookings list with a centered header.",
+  "frontend/src/hooks/useQueries.ts": "Minimal placeholder file as all React Query operations are organized in feature-specific hook files.",
+  "frontend/src/hooks/useGetCallerUserProfile.ts": "React Query hook for fetching current user profile with proper loading state handling to prevent modal flash.",
+  "frontend/src/hooks/useSaveCallerUserProfile.ts": "React Query mutation hook for saving user profile with automatic cache invalidation.",
+  "frontend/src/hooks/useGetCallerBookings.ts": "React Query hook for fetching current user's bookings sorted by timestamp descending.",
+  "frontend/src/hooks/useCreateBooking.ts": "React Query mutation hook for creating new bookings with automatic bookings list invalidation.",
+  "frontend/src/hooks/useUpdateBookingStatus.ts": "React Query mutation hook for updating booking status (e.g., cancelling) with automatic cache invalidation.",
+  "frontend/src/hooks/useCalculateFare.ts": "React Query hook for calculating fare estimates based on vehicle type and distance."
+}

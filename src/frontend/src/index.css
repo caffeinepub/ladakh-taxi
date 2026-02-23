@@ -1,0 +1,92 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    :root {
+        --radius: 0.75rem;
+        /* Ladakh-inspired warm earth tones */
+        --background: 0.98 0.01 40;
+        --foreground: 0.25 0.02 30;
+        --card: 1 0 0;
+        --card-foreground: 0.25 0.02 30;
+        --popover: 1 0 0;
+        --popover-foreground: 0.25 0.02 30;
+        /* Terracotta primary */
+        --primary: 0.55 0.12 35;
+        --primary-foreground: 0.98 0.01 40;
+        /* Sand secondary */
+        --secondary: 0.78 0.08 50;
+        --secondary-foreground: 0.25 0.02 30;
+        --muted: 0.95 0.01 40;
+        --muted-foreground: 0.55 0.02 30;
+        /* Mountain blue accent */
+        --accent: 0.62 0.10 240;
+        --accent-foreground: 0.98 0.01 40;
+        --destructive: 0.577 0.245 27.325;
+        --destructive-foreground: 0.98 0.01 40;
+        --border: 0.90 0.01 40;
+        --input: 0.90 0.01 40;
+        --ring: 0.55 0.12 35;
+        --chart-1: 0.55 0.12 35;
+        --chart-2: 0.62 0.10 240;
+        --chart-3: 0.78 0.08 50;
+        --chart-4: 0.70 0.15 25;
+        --chart-5: 0.65 0.12 200;
+        --sidebar: 0.98 0.01 40;
+        --sidebar-foreground: 0.25 0.02 30;
+        --sidebar-primary: 0.55 0.12 35;
+        --sidebar-primary-foreground: 0.98 0.01 40;
+        --sidebar-accent: 0.95 0.01 40;
+        --sidebar-accent-foreground: 0.25 0.02 30;
+        --sidebar-border: 0.90 0.01 40;
+        --sidebar-ring: 0.55 0.12 35;
+    }
+
+    .dark {
+        --background: 0.18 0.02 30;
+        --foreground: 0.95 0.01 40;
+        --card: 0.22 0.02 30;
+        --card-foreground: 0.95 0.01 40;
+        --popover: 0.22 0.02 30;
+        --popover-foreground: 0.95 0.01 40;
+        /* Lighter terracotta for dark mode */
+        --primary: 0.65 0.12 35;
+        --primary-foreground: 0.18 0.02 30;
+        /* Lighter sand for dark mode */
+        --secondary: 0.45 0.08 50;
+        --secondary-foreground: 0.95 0.01 40;
+        --muted: 0.30 0.02 30;
+        --muted-foreground: 0.70 0.02 40;
+        /* Lighter mountain blue for dark mode */
+        --accent: 0.70 0.10 240;
+        --accent-foreground: 0.95 0.01 40;
+        --destructive: 0.65 0.20 27;
+        --destructive-foreground: 0.95 0.01 40;
+        --border: 0.30 0.02 30;
+        --input: 0.30 0.02 30;
+        --ring: 0.65 0.12 35;
+        --chart-1: 0.65 0.12 35;
+        --chart-2: 0.70 0.10 240;
+        --chart-3: 0.78 0.08 50;
+        --chart-4: 0.75 0.15 25;
+        --chart-5: 0.72 0.12 200;
+        --sidebar: 0.22 0.02 30;
+        --sidebar-foreground: 0.95 0.01 40;
+        --sidebar-primary: 0.65 0.12 35;
+        --sidebar-primary-foreground: 0.18 0.02 30;
+        --sidebar-accent: 0.30 0.02 30;
+        --sidebar-accent-foreground: 0.95 0.01 40;
+        --sidebar-border: 0.30 0.02 30;
+        --sidebar-ring: 0.65 0.12 35;
+    }
+
+    * {
+        @apply border-border;
+    }
+    body {
+        @apply bg-background text-foreground;
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+    }
+}
+

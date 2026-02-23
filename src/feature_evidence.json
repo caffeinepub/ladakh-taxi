@@ -1,0 +1,98 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-create-a-ride-booking-interface-where-users-can-enter-pickup-location-drop-off-location-and-select-vehicle-type-sedan-suv-taxi",
+      "featureTitle": "Create a ride booking interface where users can enter pickup location, drop-off location, and select vehicle type (sedan, SUV, taxi)",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/BookingForm.tsx",
+        "frontend/src/hooks/useCalculateFare.ts",
+        "frontend/src/hooks/useCreateBooking.ts",
+        "frontend/src/pages/BookingFormPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-1"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-user-authentication-system-using-internet-identity-so-users-can-log-in-and-view-their-booking-history",
+      "featureTitle": "Create user authentication system using Internet Identity so users can log in and view their booking history",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/AuthGuard.tsx",
+        "frontend/src/components/LoginButton.tsx",
+        "frontend/src/components/ProfileSetupModal.tsx",
+        "frontend/src/hooks/useGetCallerUserProfile.ts",
+        "frontend/src/hooks/useSaveCallerUserProfile.ts"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-3"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-display-active-and-past-bookings-list-showing-booking-details-pickup-dropoff-vehicle-type-fare-status-date-time-with-ability-to-cancel-pending-bookings",
+      "featureTitle": "Display active and past bookings list showing booking details (pickup, dropoff, vehicle type, fare, status, date/time) with ability to cancel pending bookings",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/BookingCard.tsx",
+        "frontend/src/components/BookingsList.tsx",
+        "frontend/src/hooks/useGetCallerBookings.ts",
+        "frontend/src/hooks/useUpdateBookingStatus.ts",
+        "frontend/src/pages/BookingsPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-4"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-design-a-clean-modern-taxi-booking-interface-with-a-cohesive-color-scheme-featuring-warm-earth-tones-terracotta-sand-mountain-blues-inspired-by-ladakh-s-landscape-with-clear-typography-and-card-based-layouts-for-bookings",
+      "featureTitle": "Design a clean, modern taxi booking interface with a cohesive color scheme featuring warm earth tones (terracotta, sand, mountain blues) inspired by Ladakh's landscape, with clear typography and card-based layouts for bookings",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/Layout.tsx",
+        "frontend/src/index.css",
+        "frontend/tailwind.config.js"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-6"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

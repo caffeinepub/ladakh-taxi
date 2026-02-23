@@ -1,0 +1,71 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 3,
+  "summary": "A taxi booking app for Ladakh, similar to Ola",
+  "architectural_notes": [],
+  "known_issues": [],
+  "isFixRequest": false,
+  "imageRequirements": "## Required Images\n- Hero banner showing Ladakh mountain landscape with taxis (hero-banner.dim_1200x400.png)\n- Sedan vehicle icon illustration (sedan-icon.dim_128x128.png)\n- SUV vehicle icon illustration (suv-icon.dim_128x128.png)\n- Taxi vehicle icon illustration (taxi-icon.dim_128x128.png)",
+  "existing_features": [
+    {
+      "id": "feature-create-a-ride-booking-interface-where-users-can-enter-pickup-location-drop-off-location-and-select-vehicle-type-sedan-suv-taxi",
+      "title": "Create a ride booking interface where users can enter pickup location, drop-off location, and select vehicle type (sedan, SUV, taxi)",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-user-authentication-system-using-internet-identity-so-users-can-log-in-and-view-their-booking-history",
+      "title": "Create user authentication system using Internet Identity so users can log in and view their booking history",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-display-active-and-past-bookings-list-showing-booking-details-pickup-dropoff-vehicle-type-fare-status-date-time-with-ability-to-cancel-pending-bookings",
+      "title": "Display active and past bookings list showing booking details (pickup, dropoff, vehicle type, fare, status, date/time) with ability to cancel pending bookings",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-design-a-clean-modern-taxi-booking-interface-with-a-cohesive-color-scheme-featuring-warm-earth-tones-terracotta-sand-mountain-blues-inspired-by-ladakh-s-landscape-with-clear-typography-and-card-based-layouts-for-bookings",
+      "title": "Design a clean, modern taxi booking interface with a cohesive color scheme featuring warm earth tones (terracotta, sand, mountain blues) inspired by Ladakh's landscape, with clear typography and card-based layouts for bookings",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Taxi booking system similar to Ola",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Implement backend data model to store ride bookings with fields: bookingId, userId, pickupLocation, dropoffLocation, vehicleType, fare, status (pending, confirmed, completed, cancelled), and timestamp",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-6",
+      "summary": "Implement fare calculation logic based on vehicle type with preset base fares (sedan: ₹15/km, SUV: ₹20/km, taxi: ₹12/km) and display estimated fare to users before booking confirmation",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "Ladakh Taxi",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}
